@@ -2,49 +2,102 @@
 
 using namespace std;
 
-class State
-{
-public:
-	int ID;
-	string StateName;
+int Map[10][10] = {
+
+
 };
 
-class Transition
+class Engine
 {
 public:
-	int CurrentState;
-	string Condition;
-	int NextState;
-};
+	World MyWorld;
 
-class FSM
-{
-public:
-	FSM()
+	void Run()
 	{
-		States[0].ID = 1;
-		States[0].StateName = "배회";
-		States[1].ID = 2;
-		States[1].StateName = "추격";
-		States[2].ID = 3;
-		States[2].StateName = "공격";
-		States[3].ID = 4;
-		States[3].StateName = "죽음";
-	}
-	State States[4];
-	Transition Transitions[5];
+		while (true)
+		{
+			Input();
+			Tick();
+			Render();
+		}
 
-	State Transit(State InState, string Condition)
+	}
+	void Input()
+	{
+
+	}
+
+	void Tick()
+	{
+
+	}
+
+	void Render()
 	{
 
 	}
 };
 
+class World
+{
+public:
+	Player MyPlayer;
+	Monster MyMonster;
+	Wall MyWall[100];
+	Floor MyFloor[100];
+	Goal MyGoal;
+
+	void GameOver()
+	{
+
+	}
+};
+
+class Wall
+{
+public:
+
+};
+
+class Floor
+{
+public:
+
+};
+
+class Player
+{
+public:
+	void Move()
+	{
+
+	}
+}; 
+
+class Monster
+{
+public:
+	void Move()
+	{
+
+	}
+
+};
+
+class Goal
+{
+public:
+
+};
 
 int main()
 {
-	FSM MyFSM;
-	MyFSM.Transit()
+	//init()
+	Engine* MyEngine = new Engine();
+	//(*MyEngine).Run();
+	MyEngine->Run();
+	delete MyEngine;
+	MyEngine = nullptr;
 
 	return 0;
 }
